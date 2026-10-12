@@ -4,6 +4,7 @@ class Axm
 public:
 	Axm();
 	Axm(int a, int b, int c);
+	Axm(int id,int a, int b, int c);
 	void set(int a, int b, int c);
 	void setUperimeter(int uPeri);
 	void setUarea(float uArea);
@@ -17,6 +18,7 @@ public:
 	inline float getUarea() { return m_uarea; }
 	inline float getPerimeter() { return m_perimeter; }
 	inline float getUperimeter() { return m_uperimeter; }
+	inline float getID() { return m_id; }
 private:
 	float m_area;
 	float m_uarea;
@@ -25,5 +27,6 @@ private:
 	int m_c;
 	int m_perimeter;
 	int m_uperimeter;
+	int m_id;
 };
 

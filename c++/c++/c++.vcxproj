@@ -125,9 +125,11 @@
   <ItemGroup>
     <ClCompile Include="Axm.cpp" />
     <ClCompile Include="c++.cpp" />
+    <ClCompile Include="QuestionBank.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Axm.h" />
+    <ClInclude Include="QuestionBank.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

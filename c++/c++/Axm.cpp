@@ -4,6 +4,7 @@
 using namespace std;
 Axm::Axm()
 {
+	m_id = 0;
 	m_a = 3;
 	m_b = 4;
 	m_c = 5;
@@ -14,6 +15,18 @@ Axm::Axm()
 }
 Axm::Axm(int a, int b, int c)
 {
+	m_id = 0;
+	m_a = a;
+	m_b = b;
+	m_c = c;
+	m_area = 0;
+	m_uarea = 0;
+	m_perimeter = 0;
+	m_uperimeter = 0;
+}
+Axm::Axm(int id,int a, int b, int c)
+{
+	m_id = id;
 	m_a = a;
 	m_b = b;
 	m_c = c;
@@ -53,7 +66,7 @@ float Axm::calarea()
 		return 0;
 	}
 	float p = (m_a + m_b + m_c) / 2.0f;
-	m_area = sqrt(p * (p - m_a) * (p - m_b));
+	m_area = sqrt(p * (p - m_a) * (p - m_b) * (p-m_c));
 	return m_area;
 }
 bool Axm::isRight()
