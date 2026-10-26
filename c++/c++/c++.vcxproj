@@ -125,11 +125,23 @@
   <ItemGroup>
     <ClCompile Include="Axm.cpp" />
     <ClCompile Include="c++.cpp" />
+    <ClCompile Include="Circle.cpp" />
     <ClCompile Include="QuestionBank.cpp" />
+    <ClCompile Include="Rectangle.cpp" />
+    <ClCompile Include="shape.cpp" />
+    <ClCompile Include="Square.cpp" />
+    <ClCompile Include="Trapezoid.cpp" />
+    <ClCompile Include="Triangle.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Axm.h" />
+    <ClInclude Include="Circle.h" />
     <ClInclude Include="QuestionBank.h" />
+    <ClInclude Include="Rectangle.h" />
+    <ClInclude Include="shape.h" />
+    <ClInclude Include="Square.h" />
+    <ClInclude Include="Trapezoid.h" />
+    <ClInclude Include="Triangle.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

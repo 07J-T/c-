@@ -1,114 +1,115 @@
 #include "QuestionBank.h"
+#include "Rectangle.h"
+#include "Square.h"
+#include "Circle.h"
+#include "Triangle.h"
+#include "Trapezoid.h"
 #include <iostream>
-#include <string>
+#include <cstdlib>
+#include <ctime>
 
-//构造：初始化题库名字，计数清零
-QuestionBank::QuestionBank(std::string name)
+QuestionBank::QuestionBank(string name)
+    : m_bankName(name), m_questionCount(0), m_totalScore(0), m_doneCount(0)
 {
-    m_bankName = name;
-    m_questionCount = 0;
-    m_totalScore = 0;
-    m_doneCount = 0;
+    srand((unsigned int)time(NULL));
 }
 
-//增加题目，满20道返回false
-bool QuestionBank::addQuestion(Axm q)
+QuestionBank::~QuestionBank()
 {
-    if (m_questionCount >= MAX_QUESTION)
-    {
-        std::cout << "题库已满，不能再加题目\n";
-        return false;
-    }
-    m_questions[m_questionCount] = q;
-    m_questionCount++;
-    return true;
+    for (int i = 0; i < m_questionCount; i++)
+        delete m_questions[i];
 }
 
-//删除题目 id是下标，从0开始
-bool QuestionBank::delQuestion(int id)
+// 随机生成一种图形
+Shape* QuestionBank::createRandomShape(int id)
 {
-    if (id < 0 || id >= m_questionCount)
+    int type = rand() % 5;
+    switch (type)
     {
-        std::cout << "题号非法\n";
-        return false;
-    }
-    //后面的全部往前挪一位覆盖
-    for (int i = id; i < m_questionCount - 1; i++)
+    case 0: // 正方形
+        return new Square(id, rand() % 20 + 1);
+    case 1: // 长方形
+        return new Rectangle(id, rand() % 20 + 1, rand() % 20 + 1);
+    case 2: // 圆形
+        return new Circle(id, rand() % 15 + 1);
+    case 3: // 三角形（保证合法）
     {
-        m_questions[i] = m_questions[i + 1];
+        double a, b, c;
+        do {
+            a = rand() % 15 + 1;
+            b = rand() % 15 + 1;
+            c = rand() % 15 + 1;
+        } while (!(a + b > c && a + c > b && b + c > a));
+        return new Triangle(id, a, b, c);
     }
-    m_questionCount--;
-    return true;
+    case 4: // 梯形
+        return new Trapezoid(id, rand() % 10 + 1, rand() % 10 + 11,
+            rand() % 10 + 1, rand() % 10 + 1, rand() % 10 + 1);
+    default:
+        return new Square(id, 5);
+    }
 }
 
-//查询打印题目 id下标0开始
-bool QuestionBank::searchQuestion(int id)
+void QuestionBank::generateQuestions(int count)
 {
-    if (id < 0 || id >= m_questionCount)
-    {
-        std::cout << "找不到该题号\n";
-        return false;
-    }
-    std::cout << "---找到第" << id << "号题目---\n";
-    m_questions[id].printAxm();
-    return true;
+    if (count > MAX_QUESTION) count = MAX_QUESTION;
+    // 清空旧题目
+    for (int i = 0; i < m_questionCount; i++)
+        delete m_questions[i];
+    m_questionCount = m_totalScore = m_doneCount = 0;
+
+    for (int i = 1; i <= count; i++)
+        m_questions[m_questionCount++] = createRandomShape(i);
+    cout << "成功生成" << count << "道题目！" << endl;
 }
 
-//录入用户答案判分
-void QuestionBank::answerQuestion(int id, int userPeri, float userArea)
+void QuestionBank::answerQuestion(int id, double userPeri, double userArea)
 {
-    if (id < 0 || id >= m_questionCount)
+    int index = id - 1;
+    if (index < 0 || index >= m_questionCount)
     {
-        std::cout << "题号无效\n";
+        cout << "题号无效！" << endl;
         return;
     }
-    Axm& obj = m_questions[id];
-    //设置用户输入的周长、面积（对应你类里m_uperimeter m_uarea）
-    obj.setUperimeter(userPeri);
-    obj.setUarea(userArea);
-
-    //调用你Axm里面calperimper() calarea()拿标准答案
-    int realPeri = obj.calperimper();
-    float realArea = obj.calarea();
-
+    if (m_questions[index]->isAnswered())
+    {
+        cout << "该题已作答！" << endl;
+        return;
+    }
+    m_questions[index]->setUserAnswer(userPeri, userArea);
+    int score = m_questions[index]->getScore();
+    m_totalScore += score;
     m_doneCount++;
-    //简单判分，两个都对得10分，部分对5分，错0分
-    if (realPeri == userPeri && realArea == userArea)
-    {
-        m_totalScore += 10;
-        std::cout << "回答正确，得10分\n";
-    }
-    else if (realPeri == userPeri || realArea == userArea)
-    {
-        m_totalScore += 5;
-        std::cout << "部分正确，得5分\n";
-    }
-    else
-    {
-        std::cout << "全部错误，0分\n";
-    }
+    cout << "第" << id << "题作答完成，得分：" << score << "分" << endl;
 }
 
-//打印全部题目
-void QuestionBank::showAllQuestion()
+void QuestionBank::showAllQuestions()
 {
-    std::cout << "====题库：" << m_bankName << " 总题数：" << m_questionCount << "====\n";
+    cout << "\n===== " << m_bankName << " 总题数：" << m_questionCount << " =====" << endl;
     for (int i = 0; i < m_questionCount; i++)
     {
-        std::cout << "【题号" << i << "】\n";
-        m_questions[i].printAxm();
+        m_questions[i]->printQuestion();
+        cout << "-------------------------" << endl;
     }
 }
 
-//求平均分
-float QuestionBank::getAvgScore()
+bool QuestionBank::showQuestion(int id)
 {
-    if (m_doneCount == 0)
-        return 0;
-    return m_totalScore / m_doneCount;
+    int index = id - 1;
+    if (index < 0 || index >= m_questionCount)
+    {
+        cout << "找不到该题号！" << endl;
+        return false;
+    }
+    m_questions[index]->printQuestion();
+    return true;
 }
 
-std::string QuestionBank::getBankName()
+int QuestionBank::getTotalScore() { return m_totalScore; }
+double QuestionBank::getAvgScore()
 {
-    return m_bankName;
+    return m_doneCount == 0 ? 0 : (double)m_totalScore / m_doneCount;
 }
+int QuestionBank::getDoneCount() { return m_doneCount; }
+int QuestionBank::getQuestionCount() { return m_questionCount; }
+string QuestionBank::getBankName() { return m_bankName; }

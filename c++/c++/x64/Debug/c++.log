@@ -1,22 +1,4 @@
 ﻿  QuestionBank.cpp
-E:\VS\c++\c++\Axm.h(19,39): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“QuestionBank.cpp”)
-  
-E:\VS\c++\c++\Axm.h(20,40): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“QuestionBank.cpp”)
-  
-E:\VS\c++\c++\Axm.h(21,32): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“QuestionBank.cpp”)
-  
-  c++.cpp
-E:\VS\c++\c++\Axm.h(19,39): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“c++.cpp”)
-  
-E:\VS\c++\c++\Axm.h(20,40): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“c++.cpp”)
-  
-E:\VS\c++\c++\Axm.h(21,32): warning C4244: “return”: 从“int”转换到“float”，可能丢失数据
-  (编译源文件“c++.cpp”)
-  
+  Square.cpp
   正在生成代码...
   c++.vcxproj -> E:\VS\c++\x64\Debug\c++.exe

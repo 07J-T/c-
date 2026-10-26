@@ -1,39 +1,33 @@
 #pragma once
-#include "Axm.h"
+#include "Shape.h"
 #include <string>
-#define MAX_QUESTION 20   // 题库最大题目数量
+using namespace std;
 
-// 题库管理类，管理多条三角形题目，完成增删、答题、统计分数
+#define MAX_QUESTION 50
+
 class QuestionBank
 {
 private:
-	Axm m_questions[MAX_QUESTION];  // 存放三角形题目对象数组
-	std::string m_bankName;         // 题库名称
-	int m_questionCount;             // 当前题库有效题目数
-	float m_totalScore;              // 答题累计总分
-	int m_doneCount;                 // 已答题的数量
+    Shape* m_questions[MAX_QUESTION]; // 基类指针数组，支持多态
+    string m_bankName;
+    int m_questionCount;
+    int m_totalScore;
+    int m_doneCount;
+
+    Shape* createRandomShape(int id); // 随机生成图形
+
 public:
-	// 构造函数，初始化题库，传入题库名称
-	QuestionBank(std::string name);
+    QuestionBank(string name);
+    ~QuestionBank();
 
-	// 添加一道题目，成功返回true；题库满返回false
-	bool addQuestion(Axm q);
+    void generateQuestions(int count); // 批量生成随机题目
+    void answerQuestion(int id, double userPeri, double userArea);
+    void showAllQuestions();
+    bool showQuestion(int id);
 
-	// 根据题号删除题目，成功返回true，失败返回false
-	bool delQuestion(int id);
-
-	// 用户答题：传入题号、用户输入的周长、面积
-	void answerQuestion(int id, int userPeri, float userArea);
-
-	// 输出显示题库中所有题目
-	void showAllQuestion();
-
-	// 获取答题平均分
-	float getAvgScore();
-
-	// 查找指定题号，存在返回true，不存在返回false
-	bool searchQuestion(int id);
-
-	// 获取题库名称
-	std::string getBankName();
+    int getTotalScore();
+    double getAvgScore();
+    int getDoneCount();
+    int getQuestionCount();
+    string getBankName();
 };
